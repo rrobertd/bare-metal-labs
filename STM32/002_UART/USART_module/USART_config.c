@@ -3,8 +3,8 @@
 
 void usart_cnfg(){
 
-    Map_USART2_CR1_UE = 0;
-    while Map_USART2_CR1_UE != 0{
+    USART2->CR1 &= ~(Map_USART2_CR1_UE);
+    while (Map_USART2_CR1_UE != 0){
         __NOP();
     }
     
@@ -21,7 +21,7 @@ void usart_cnfg(){
     USART2->CR2 &= ~(Map_USART2_CR2_STOP0 | Map_USART2_CR2_STOP1);
     USART2->CR2 &= ~(Map_USART2_CR2_CLKEN);
 
-    USART2->CR3 $= ~(Map_USRAT2_CR3_DEM);
+    USART2->CR3 &= ~(Map_USRAT2_CR3_DEM);
     USART2->CR3 &= ~(Map_USART2_CR3_DDRE);
     USART2->CR3 |= Map_USART2_CR3_OVRDIS;
     USART2->CR3 |= Map_USART2_CR3_ONEBIT;
@@ -48,8 +48,8 @@ void usart_cnfg(){
     USART2->CR3 |= Map_USART2_CR3_DMAR;
     USART2->CR3 &= ~(Map_USART2_CR3_EIE);
 
-    Map_USART2_CR1_UE = 1;
-    while Map_USART2_CR1_UE != 1{
+    USART->CR1 |= Map_USART2_CR1_UE;
+    while (Map_USART2_CR1_UE != 1){
         __NOP();
     }
 
