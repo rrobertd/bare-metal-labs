@@ -65,5 +65,14 @@
 
 //===============================================================
 
+//====== AHB peripherial clock enable register (RCC_AHBENR) ======
+#define Map_RCC_AHBENR_GPIODEN  (1 << 20)   // Clock enable for I/O port D  
+
+//===============================================================
+
+//====== APB peripherial clock enable register 1 (RCC_APB1ENR) ======
+#define Map_RCC_AHBENR_USART2EN (1 << 17)   // Usart 2 clock enable 
+
+//===============================================================
 
 #endif /* Map_H_ */

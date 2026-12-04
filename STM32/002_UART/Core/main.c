@@ -5,6 +5,10 @@
 void setup(){
 
     // Need to config clocks here
+    RCC->AHBENR |= Map_RCC_AHBENR_GPIODEN;
+    RCC->APB1ENR |= Map_RCC_AHBENR_USART2EN;
+    
+
 
     // using function from usart module
     usart_cnfg();
