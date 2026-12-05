@@ -66,12 +66,42 @@
 //===============================================================
 
 //====== AHB peripherial clock enable register (RCC_AHBENR) ======
-#define Map_RCC_AHBENR_GPIODEN  (1 << 20)   // Clock enable for I/O port D  
+#define Map_RCC_AHBENR_GPIOAEN  (1 << 17)   // Clock enable for I/O port D  
 
 //===============================================================
 
 //====== APB peripherial clock enable register 1 (RCC_APB1ENR) ======
 #define Map_RCC_AHBENR_USART2EN (1 << 17)   // Usart 2 clock enable 
+
+//===============================================================
+
+//===============================================================
+
+//====== GPIOA MODER ======
+#define Map_GPIOA_MODER2_0   (1 << 4)   // PA2 mode bit 0 
+#define Map_GPIOA_MODER2_1   (1 << 5)   // PA2 mode bit 1
+#define Map_GPIOA_MODER3_0   (1 << 6)   // PA3 mode bit 0
+#define Map_GPIOA_MODER3_1   (1 << 7)   // PA3 mode bit 1
+#define Map_GPIOA_MODER5_0   (1 << 10)  // PA5 mode bit 0
+#define Map_GPIOA_MODER5_1   (1 << 11)  // PA5 mode bit 1
+
+
+//===============================================================
+
+//====== GPIOA OTYPER ======
+#define Map_GPIOA_OTYPER5   (1 << 5)    // PA5 output type
+
+//===============================================================
+
+//====== GPIOA PUPDR ======
+#define Map_GPIOA_PUPDR5_0     (1 << 10)   // PA5 pulll up pull down cnfg bit 0
+#define Map_GPIOA_PUPDR5_1     (1 << 11)   // PA5 pull up pull down cnfg bit 1
+
+//===============================================================
+
+//====== GPIOA AFRL ======
+#define Map_GPIOA_AFRL_AFSEL2   (1 << 8)    // since we need AF1 I only set bit 0
+#define Map_GPIOA_AFRL_AFSEL3   (1 << 12)   // because AF1 = 0001
 
 //===============================================================
 
