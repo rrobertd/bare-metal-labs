@@ -55,7 +55,7 @@
 //================ USART2 Baud rate register (USART2_BRR) =======
 #define Map_USART2_BAUDRATE      115200UL   // USART Baudrate
 #define Map_SYSTEM_CORE_CLOCK   8000000UL  // System core clock 
-#define Map_USART2_BRR_USARTDIV     ((HRM_SYSTEM_CORE_CLOCK + HRM_USART_BAUDRATE/2) / HRM_USART_BAUDRATE)  // USARTDIV value
+#define Map_USART2_BRR_USARTDIV     ((Map_SYSTEM_CORE_CLOCK + Map_USART2_BAUDRATE/2) / Map_USART2_BAUDRATE)  // USARTDIV value
 
 //====== USART2 interrupt and status register (USART2_ISR) ======
 #define Map_USART2_ISR_TXE      (1 << 7)    // Transmission data register empty

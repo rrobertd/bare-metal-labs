@@ -22,7 +22,7 @@ int main (){
     // To implement: a function which will send data in specified time intervals
     // Then implement a ISR to make a different message apear after a button was pressed 
     uint16_t time = 1000;
-    USART2->TDR = 0x10110100;
+    USART2->TDR = 0b10110100;
     delay_ms(time);
 
 }

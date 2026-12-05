@@ -48,7 +48,7 @@ void usart_cnfg(){
     USART2->CR3 |= Map_USART2_CR3_DMAR;
     USART2->CR3 &= ~(Map_USART2_CR3_EIE);
 
-    USART->CR1 |= Map_USART2_CR1_UE;
+    USART2->CR1 |= Map_USART2_CR1_UE;
     while (Map_USART2_CR1_UE != 1){
         __NOP();
     }
