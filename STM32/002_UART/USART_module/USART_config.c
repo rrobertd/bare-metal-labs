@@ -2,8 +2,13 @@
 #include "stm32f0xx.h"
 
 void usart_cnfg(){
+
+    USART2->CR1 &= ~(Map_USART2_CR1_UE);
+    while (USART2->CR1 & Map_USART2_CR1_UE){
+        __NOP();
+    }
     
-    // Must by written only if USART in disabled UE=0
+    // Must by written only if USART is disabled UE=0
     USART2->CR1 &= ~(Map_USART2_CR1_M0);
     USART2->CR1 &= ~(Map_USART2_CR1_M1);
     USART2->CR1 &= ~(Map_USART2_CR1_OVER8);
@@ -16,7 +21,7 @@ void usart_cnfg(){
     USART2->CR2 &= ~(Map_USART2_CR2_STOP0 | Map_USART2_CR2_STOP1);
     USART2->CR2 &= ~(Map_USART2_CR2_CLKEN);
 
-    USART2->CR3 $= ~(Map_USRAT2_CR3_DEM);
+    USART2->CR3 &= ~(Map_USRAT2_CR3_DEM);
     USART2->CR3 &= ~(Map_USART2_CR3_DDRE);
     USART2->CR3 |= Map_USART2_CR3_OVRDIS;
     USART2->CR3 |= Map_USART2_CR3_ONEBIT;
@@ -42,5 +47,10 @@ void usart_cnfg(){
     USART2->CR3 |= Map_USART2_CR3_DMAT;
     USART2->CR3 |= Map_USART2_CR3_DMAR;
     USART2->CR3 &= ~(Map_USART2_CR3_EIE);
+
+    USART2->CR1 |= Map_USART2_CR1_UE;
+    while ~(USART2->CR1 & Map_USART2_CR1_UE){
+        __NOP();
+    }
 
 }

@@ -55,7 +55,7 @@
 //================ USART2 Baud rate register (USART2_BRR) =======
 #define Map_USART2_BAUDRATE      115200UL   // USART Baudrate
 #define Map_SYSTEM_CORE_CLOCK   8000000UL  // System core clock 
-#define Map_USART2_BRR_USARTDIV     ((HRM_SYSTEM_CORE_CLOCK + HRM_USART_BAUDRATE/2) / HRM_USART_BAUDRATE)  // USARTDIV value
+#define Map_USART2_BRR_USARTDIV     ((Map_SYSTEM_CORE_CLOCK + Map_USART2_BAUDRATE/2) / Map_USART2_BAUDRATE)  // USARTDIV value
 
 //====== USART2 interrupt and status register (USART2_ISR) ======
 #define Map_USART2_ISR_TXE      (1 << 7)    // Transmission data register empty
@@ -65,5 +65,44 @@
 
 //===============================================================
 
+//====== AHB peripherial clock enable register (RCC_AHBENR) ======
+#define Map_RCC_AHBENR_GPIOAEN  (1 << 17)   // Clock enable for I/O port D  
+
+//===============================================================
+
+//====== APB peripherial clock enable register 1 (RCC_APB1ENR) ======
+#define Map_RCC_AHBENR_USART2EN (1 << 17)   // Usart 2 clock enable 
+
+//===============================================================
+
+//===============================================================
+
+//====== GPIOA MODER ======
+#define Map_GPIOA_MODER2_0   (1 << 4)   // PA2 mode bit 0 
+#define Map_GPIOA_MODER2_1   (1 << 5)   // PA2 mode bit 1
+#define Map_GPIOA_MODER3_0   (1 << 6)   // PA3 mode bit 0
+#define Map_GPIOA_MODER3_1   (1 << 7)   // PA3 mode bit 1
+#define Map_GPIOA_MODER5_0   (1 << 10)  // PA5 mode bit 0
+#define Map_GPIOA_MODER5_1   (1 << 11)  // PA5 mode bit 1
+
+
+//===============================================================
+
+//====== GPIOA OTYPER ======
+#define Map_GPIOA_OTYPER5   (1 << 5)    // PA5 output type
+
+//===============================================================
+
+//====== GPIOA PUPDR ======
+#define Map_GPIOA_PUPDR5_0     (1 << 10)   // PA5 pulll up pull down cnfg bit 0
+#define Map_GPIOA_PUPDR5_1     (1 << 11)   // PA5 pull up pull down cnfg bit 1
+
+//===============================================================
+
+//====== GPIOA AFRL ======
+#define Map_GPIOA_AFRL_AFSEL2   (1 << 8)    // since we need AF1 I only set bit 0
+#define Map_GPIOA_AFRL_AFSEL3   (1 << 12)   // because AF1 = 0001
+
+//===============================================================
 
 #endif /* Map_H_ */
