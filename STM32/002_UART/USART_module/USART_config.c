@@ -65,7 +65,7 @@ void usart_cnfg(){
     GPIOA->AFR[0] |= Map_GPIOA_AFRL_AFSEL3;
 
     USART2->CR1 |= Map_USART2_CR1_UE;
-    while (~(USART2->CR1 & Map_USART2_CR1_UE)){
+    while (!(USART2->CR1 & Map_USART2_CR1_UE)){
         __NOP();
     }
 

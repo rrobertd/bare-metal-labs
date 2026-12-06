@@ -18,3 +18,5 @@ What went wrong?
 At firs I haven't configuret MODER registers properly also I forgot to call setup func in main so nothing was configured.
 
 After making some corrects on how GPIO should work and configuring some additional registers I tried to build this project once more.
+
+I spend two days looking for an error in my code while I was using `~` instead `!` in logical condition
