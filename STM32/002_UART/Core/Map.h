@@ -6,13 +6,6 @@
 /*=============================================================*/
 
 
-//================= Reset and clock control (RCC) ==============
-
-
-
-//==============================================================
-
-
 //================= USART2 CONFIGURATION ========================
 
 //================= USART2 Control register 1 (USART1_CR1) ======
@@ -66,12 +59,12 @@
 //===============================================================
 
 //====== AHB peripherial clock enable register (RCC_AHBENR) ======
-#define Map_RCC_AHBENR_GPIOAEN  (1 << 17)   // Clock enable for I/O port D  
+#define Map_RCC_AHBENR_GPIOAEN  (1 << 17)   // Clock enable for I/O port A  
 
 //===============================================================
 
 //====== APB peripherial clock enable register 1 (RCC_APB1ENR) ======
-#define Map_RCC_AHBENR_USART2EN (1 << 17)   // Usart 2 clock enable 
+#define Map_RCC_APB1ENR_USART2EN (1 << 17)   // Usart 2 clock enable 
 
 //===============================================================
 

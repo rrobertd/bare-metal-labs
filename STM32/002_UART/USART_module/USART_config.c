@@ -3,6 +3,10 @@
 
 void usart_cnfg(){
 
+    // enabling the clock
+    RCC->APB1ENR |= Map_RCC_APB1ENR_USART2EN;
+    GPIOA->ODR |= (1 << 5);
+
     USART2->CR1 &= ~(Map_USART2_CR1_UE);
     while (USART2->CR1 & Map_USART2_CR1_UE){
         __NOP();
@@ -48,8 +52,20 @@ void usart_cnfg(){
     USART2->CR3 |= Map_USART2_CR3_DMAR;
     USART2->CR3 &= ~(Map_USART2_CR3_EIE);
 
+
+    // GPIOA MODER setup
+    GPIOA->MODER &= ~(Map_GPIOA_MODER2_0);
+    GPIOA->MODER |= Map_GPIOA_MODER2_1;
+    GPIOA->MODER &= ~(Map_GPIOA_MODER3_0);
+    GPIOA->MODER |= Map_GPIOA_MODER3_1;
+
+
+    // GPIOA AFRL
+    GPIOA->AFR[0] |= Map_GPIOA_AFRL_AFSEL2;
+    GPIOA->AFR[0] |= Map_GPIOA_AFRL_AFSEL3;
+
     USART2->CR1 |= Map_USART2_CR1_UE;
-    while ~(USART2->CR1 & Map_USART2_CR1_UE){
+    while (~(USART2->CR1 & Map_USART2_CR1_UE)){
         __NOP();
     }
 
