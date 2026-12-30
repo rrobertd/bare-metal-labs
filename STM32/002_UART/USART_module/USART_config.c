@@ -5,12 +5,13 @@ void usart_cnfg(){
 
     // enabling the clock
     RCC->APB1ENR |= Map_RCC_APB1ENR_USART2EN;
-    GPIOA->ODR |= (1 << 5);
+    //GPIOA->ODR |= (1 << 5); // working correctly 
 
     USART2->CR1 &= ~(Map_USART2_CR1_UE);
-    while (USART2->CR1 & Map_USART2_CR1_UE){
+    while ((USART2->CR1 & Map_USART2_CR1_UE) == 1){
         __NOP();
     }
+    // GPIOA->ODR |= (1 << 5); // This one is correct too
     
     // Must by written only if USART is disabled UE=0
     USART2->CR1 &= ~(Map_USART2_CR1_M0);
@@ -65,8 +66,12 @@ void usart_cnfg(){
     GPIOA->AFR[0] |= Map_GPIOA_AFRL_AFSEL3;
 
     USART2->CR1 |= Map_USART2_CR1_UE;
-    while (!(USART2->CR1 & Map_USART2_CR1_UE)){ // Here was the bug with the ~
+    //if (RCC->APB1ENR & Map_RCC_APB1ENR_USART2EN){GPIOA->ODR |= (1 << 5);};
+    while (!(USART2->CR1 & Map_USART2_CR1_UE)){  // Here was the bug with the
         __NOP();
+        //GPIOA->ODR |= (1 << 5);
     }
+
+    // GPIOA->ODR |= (1 << 5); // This was wrong - fixed it
 
 }

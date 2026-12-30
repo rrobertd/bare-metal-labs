@@ -34,7 +34,7 @@ int main (){
     // To implement: a function which will send data in specified time intervals
     // Then implement a ISR to make a different message apear after a button was pressed 
     uint16_t time = 2000;
-    uint16_t msg = 0b11100111;
+    uint16_t msg = 0b01000001;
     while(1){
         //GPIOA->ODR |= (1 << 5);
         //while (!(USART2->ISR & Map_USART2_ISR_TXE)){ 
