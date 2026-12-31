@@ -75,3 +75,19 @@ void usart_cnfg(){
     // GPIOA->ODR |= (1 << 5); // This was wrong - fixed it
 
 }
+
+
+void usart_send (uint8_t msg){
+
+    while (!(USART2->ISR & Map_USART2_ISR_TXE)){
+        __NOP();
+    }
+
+    USART2->TDR = msg;
+
+    while (!(USART2->ISR & Map_USART2_ISR_TC)){
+        __NOP();
+    }
+
+    USART2->ICR = Map_USART2_ICR_TCCF;
+}

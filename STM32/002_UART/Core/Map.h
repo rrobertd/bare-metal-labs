@@ -52,6 +52,7 @@
 
 //====== USART2 interrupt and status register (USART2_ISR) ======
 #define Map_USART2_ISR_TXE      (1 << 7)    // Transmission data register empty
+#define Map_USART2_ISR_TC       (1 << 6)    // Transmission complete
 
 //====== USART2 interrupt flag clear register (USART2_ICR) ======
 #define Map_USART2_ICR_TCCF    (1 << 6)     // Transmission complete flag clear 

@@ -1,6 +1,6 @@
 # About this project:
 
-
+USART communication properly works. I implementad function which more or less safely transmits data via USART2. It is not possible to watch the data transmission on osciloscope or logicanalyzer because by deafult it is not connected to the `PA2` and `PA3` pins. However I menage to confirm proper communication using `screen` in Linux terminal. In next project I hope to use other USART in order to be able to measure the communication.
 
 # USART module prototype
 
